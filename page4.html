@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Review</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    .header {
+      background: #5682B1;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .back-btn {
+      background: #5682B1;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 15px;
+      font-size: 14px;
+    }
+
+    .agency-name {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #5682B1;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .rating-section {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .stars {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .stars i {
+      color: #ddd;
+      cursor: pointer;
+      transition: color 0.2s;
+      margin: 0 5px;
+    }
+
+    .stars i.active {
+      color: gold;
+    }
+
+    .rating-text {
+      font-size: 18px;
+      margin-top: 10px;
+      color: #5682B1;
+      font-weight: bold;
+    }
+
+    .review-box {
+      margin: 20px 0;
+    }
+
+    .review-box textarea {
+      width: 100%;
+      height: 150px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+
+    .submit-btn {
+      background: #5682B1;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      display: block;
+      margin: 20px auto;
+      transition: background 0.3s;
+    }
+
+    .submit-btn:hover {
+      background: #466d96;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back Button -->
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <!-- Header -->
+  <div class="header">Submit Your Review</div>
+
+  <div class="container">
+    <div class="agency-name" id="agencyName">Travel Agency</div>
+
+    <div class="rating-section">
+      <div class="stars" id="stars">
+        <i class="far fa-star" data-rating="1"></i>
+        <i class="far fa-star" data-rating="2"></i>
+        <i class="far fa-star" data-rating="3"></i>
+        <i class="far fa-star" data-rating="4"></i>
+        <i class="far fa-star" data-rating="5"></i>
+      </div>
+      <div class="rating-text" id="ratingText">Rate your experience</div>
+    </div>
+
+    <div class="review-box">
+      <textarea id="reviewText" placeholder="Share your experience with this travel service..."></textarea>
+    </div>
+
+    <button class="submit-btn" id="submitBtn">Submit Review</button>
+  </div>
+
+  <script>
+    // Get query params from URL
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+    const phone = params.get("phone");
+
+    // Set agency name
+    document.getElementById("agencyName").textContent = name || "Travel Agency";
+
+    // Star rating functionality
+    const stars = document.querySelectorAll('.stars i');
+    const ratingText = document.getElementById('ratingText');
+    let selectedRating = 0;
+
+    stars.forEach(star => {
+      star.addEventListener('mouseover', () => {
+        const rating = parseInt(star.getAttribute('data-rating'));
+        highlightStars(rating);
+        updateRatingText(rating);
+      });
+
+      star.addEventListener('mouseout', () => {
+        if (selectedRating === 0) {
+          resetStars();
+          ratingText.textContent = "Rate your experience";
+        } else {
+          highlightStars(selectedRating);
+          updateRatingText(selectedRating);
+        }
+      });
+
+      star.addEventListener('click', () => {
+        selectedRating = parseInt(star.getAttribute('data-rating'));
+        highlightStars(selectedRating);
+        updateRatingText(selectedRating);
+      });
+    });
+
+    function highlightStars(rating) {
+      stars.forEach(star => {
+        const starRating = parseInt(star.getAttribute('data-rating'));
+        if (starRating <= rating) {
+          star.classList.remove('far');
+          star.classList.add('fas', 'active');
+        } else {
+          star.classList.remove('fas', 'active');
+          star.classList.add('far');
+        }
+      });
+    }
+
+    function resetStars() {
+      stars.forEach(star => {
+        star.classList.remove('fas', 'active');
+        star.classList.add('far');
+      });
+    }
+
+    function updateRatingText(rating) {
+      const texts = [
+        "Poor",
+        "Fair",
+        "Good",
+        "Very Good",
+        "Excellent"
+      ];
+      ratingText.textContent = texts[rating - 1] || "Rate your experience";
+    }
+
+    // Submit review functionality
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      if (selectedRating === 0) {
+        alert("Please select a rating before submitting.");
+        return;
+      }
+
+      const reviewText = document.getElementById("reviewText").value;
+      
+      // Get existing reviews from localStorage
+      const reviews = JSON.parse(localStorage.getItem('travelReviews') || '{}');
+      
+      // Initialize array for this agency if it doesn't exist
+      if (!reviews[name]) {
+        reviews[name] = [];
+      }
+      
+      // Add new review
+      reviews[name].push({
+        rating: selectedRating,
+        text: reviewText,
+        date: new Date().toISOString()
+      });
+      
+      // Save back to localStorage
+      localStorage.setItem('travelReviews', JSON.stringify(reviews));
+      
+      alert("Thank you for your review!");
+      
+      // Redirect back to page 3
+      window.location.href = `page3.html?name=${encodeURIComponent(name)}&phone=${phone}`;
+    });
+
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+
+</body>
+</html>

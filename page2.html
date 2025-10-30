@@ -1,0 +1,273 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nearby Travels</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px;
+      background-color: #5682B1;
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .navbar i {
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Card Container */
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-content {
+      flex: 1;
+    }
+
+    .card-content h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #000000;
+    }
+
+    .card-content p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .card-content i {
+      color: #5682B1;
+      margin-right: 6px;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      color: #5682B1;
+      margin-left: 10px;
+    }
+
+    .rating i {
+      color: gold;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <i class="fa fa-arrow-left" id="backBtn"></i>
+    Nearby Travels
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+  </div>
+
+  <!-- Content -->
+  <div class="container">
+
+    <!-- Travel Card 1 -->
+    <a href="page3.html?name=Bhargavi%20Tours%20and%20Travels&phone=9849356575" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <div class="card-content">
+          <h3>Bhargavi Tours and Travels</h3>
+          <p><i class="fa fa-map-marker-alt"></i>Medipalli,Hyderabad,Telangana 500098</p>
+          <p><i class="fa fa-phone"></i>9849356575</p>
+        </div>
+        <div class="rating">
+          <i class="fa fa-star"></i> <span id="rating-deepthi">4.8</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Travel Card 2 -->
+    <a href="page3.html?name=Sri%20Abhay%20Tours%20and%20Travels&phone=6300583405" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <div class="card-content">
+          <h3>Sri Abhay Tours and Travels</h3>
+          <p><i class="fa fa-map-marker-alt"></i>Medipally,Peerzadiguda,Hyderabad,Telangana 500092</p>
+          <p><i class="fa fa-phone"></i>6300583405</p>
+        </div>
+        <div class="rating">
+          <i class="fa fa-star"></i> <span id="rating-durga">4.7</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Travel Card 3 -->
+    <a href="page3.html?name=Hyderabad%20Tour%20and%20Travels&phone=9123576809" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <div class="card-content">
+          <h3>Hyderabad Tour and Travels</h3>
+          <p><i class="fa fa-map-marker-alt"></i>Amber Nagar,SBH Colony,Hyderabad,Telangana 500061</p>
+          <p><i class="fa fa-phone"></i>9123576809</p>
+        </div>
+        <div class="rating">
+          <i class="fa fa-star"></i> <span id="rating-padma">4.1</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Travel Card 4 -->
+    <a href="page3.html?name=SVR%20Travel%20and%20Tour&phone=9988776655" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <div class="card-content">
+          <h3>SVR Travel and Tour</h3>
+          <p><i class="fa fa-map-marker-alt"></i>SR Nagar,Hyderabad,Telangana 500038</p>
+          <p><i class="fa fa-phone"></i>9988776655</p>
+        </div>
+        <div class="rating">
+          <i class="fa fa-star"></i> <span id="rating-svr">4.5</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Travel Card 5 -->
+    <a href="page3.html?name=Sri%20Laxminarasimha%20Travels&phone=9876543210" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <div class="card-content">
+          <h3>Sri Laxminarasimha Travels</h3>
+          <p><i class="fa fa-map-marker-alt"></i>Msr Nagar,Narapally,Hyderabad,Telangana 500088</p>
+          <p><i class="fa fa-phone"></i>9876543210</p>
+        </div>
+        <div class="rating">
+          <i class="fa fa-star"></i> <span id="rating-hyderabad">4.6</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Travel Card 6 -->
+    <a href="page3.html?name=SaiRam%20Tours%20and%20Travels&phone=9012345678" style="text-decoration:none; color:inherit;">
+      <div class="card">
+        <div class="card-content">
+          <h3>SaiRam Tours and Travels</h3>
+          <p><i class="fa fa-map-marker-alt"></i>Edulabad Rd,Ghatkesar,Telangana 501301</p>
+          <p><i class="fa fa-phone"></i>9012345678</p>
+        </div>
+        <div class="rating">
+          <i class="fa fa-star"></i> <span id="rating-amigos">4.3</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <script>
+    // Back arrow navigation
+    document.getElementById("backBtn").addEventListener("click", () => {
+      window.location.href = "page1.html";
+    });
+
+    // Logout functionality
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      if (confirm("Are you sure you want to logout?")) {
+        window.location.href = "page1.html";
+      }
+    });
+
+    // Function to calculate average rating from reviews
+    function calculateAverageRating(reviews) {
+      if (!reviews || reviews.length === 0) return 0;
+      
+      const sum = reviews.reduce((total, review) => total + review.rating, 0);
+      return (sum / reviews.length).toFixed(1);
+    }
+
+    // Function to update ratings on page load
+    function updateAllRatings() {
+      const travelAgencies = {
+        'deepthi': 'Deepthi Travels',
+        'durga': 'Durga Travels',
+        'padma': 'Padma Travels',
+        'svr': 'SVR Travel and Tour',
+        'hyderabad': 'Hyderabad City Cabs',
+        'amigos': 'Travel Amigos'
+      };
+
+      // Get reviews from localStorage
+      const reviews = JSON.parse(localStorage.getItem('travelReviews') || '{}');
+      
+      // Default ratings (used if no reviews exist)
+      const defaultRatings = {
+        'Deepthi Travels': 4.8,
+        'Durga Travels': 4.7,
+        'Padma Travels': 4.1,
+        'SVR Travel and Tour': 4.5,
+        'Hyderabad City Cabs': 4.6,
+        'Travel Amigos': 4.3
+      };
+
+      // Update each agency's rating
+      Object.keys(travelAgencies).forEach(key => {
+        const agencyName = travelAgencies[key];
+        const agencyReviews = reviews[agencyName] || [];
+        
+        let rating;
+        if (agencyReviews.length > 0) {
+          rating = calculateAverageRating(agencyReviews);
+        } else {
+          rating = defaultRatings[agencyName];
+        }
+        
+        const ratingElement = document.getElementById(`rating-${key}`);
+        if (ratingElement) {
+          ratingElement.textContent = rating;
+        }
+      });
+    }
+
+    // Update ratings when page loads
+    document.addEventListener('DOMContentLoaded', updateAllRatings);
+  </script>
+
+</body>
+</html>
